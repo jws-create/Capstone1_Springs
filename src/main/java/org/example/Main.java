@@ -221,75 +221,10 @@ public class Main {
 
                                             break;
                                         case "6":
-                                            try{
-                                                System.out.println("enter x to use time frame search. \n" +
-                                                        "or type anything else to skip");
-                                                String mInput = scanner.nextLine();
-                                                String dateString1 = "1000-01-01";
-                                                String dateString2 = "9025-04-28";
-
-                                                if(mInput == "x"){
-                                                    System.out.println("enter start date in this format:\n" +
-                                                            "yyyy-mm-dd");
-                                                    System.out.println("WARNING if u use an in correct format an error may occur");
-                                                    dateString1 = scanner.nextLine();
-                                                    System.out.println("enter end date in this format:\n" +
-                                                            "yyyy-mm-dd");
-                                                    System.out.println("WARNING if u use an in correct format an error may occur");
-                                                    dateString2 = scanner.nextLine();
-
-                                                }
-                                                LocalDate Date1 = LocalDate.parse(dateString1, dateFormatter);
-                                                LocalDate Date2 = LocalDate.parse(dateString2, dateFormatter);
-                                                System.out.println("do you also want to filter by description? press x to skip");
-                                                String usInput = scanner.nextLine();
-                                                if (usInput != "x"){
-                                                    System.out.println("type the description you are looking for");
-                                                    String usInput2 = scanner.nextLine();
-                                                }
-                                                System.out.println("do you also want to filter by vendor?? press x to skip");
-                                                String us2Input = scanner.nextLine();
-                                                if (usInput != "x"){
-                                                    System.out.println("type the vendor you are looking for");
-                                                    String us2Input2 = scanner.nextLine();
-                                                }
-                                                System.out.println("do you also want to filter by amount? press x to skip, press anything else to continue");
-                                                String us3Input = scanner.nextLine();
-                                                if (usInput != "x"){
-                                                    System.out.println("type the bottom amount of the range you are looking for");
-                                                    String us3Input2 = scanner.nextLine();
-                                                    try {
-                                                        double us3Input3 = Double.parseDouble(us3Input2);
-                                                    } catch (Exception ex){
-                                                        System.out.println("error must be a number");
-                                                    }
-                                                    double us3Input3 = Double.parseDouble(us3Input2);
-                                                    boolean dog = true;
-                                                    while (dog){
-                                                        System.out.println("type the top amount of the range you are looking for");
-                                                        String us4Input2 = scanner.nextLine();
-                                                        double us4Input3 = Double.parseDouble(us4Input2);
-                                                        if(us4Input3 >= us3Input3){
-                                                            dog = false;
-                                                        }
-                                                        System.out.println("top amount cant be lower than bottom amount");
-                                                    }
-                                                }
-
-
-                                                Transactions.sort(Comparator.comparing(Transaction::getDate).thenComparing(Transaction::getTime).reversed());
-                                                for (Transaction p : Transactions) {
-                                                    if (p.getDate().isAfter(Date1) && p.getDate().isBefore(Date2) ) {
-                                                        System.out.printf("date: %s  time: %s  Description: %s Vendor: %s, Amount: %g" + "\n",
-                                                                p.getDate(), p.getTime(), p.getDescription(), p.getVendor(), p.getAmount());
-                                                    }
-                                                }
-
-                                            } catch (Exception ex){
-                                                System.out.println("error invalid. please only use numbers next time");
-                                            }
+                                            CustomSearch1();
                                             break;
                                         case "x":
+                                            Report = false;
 
                                             break;
                                         default:
@@ -352,4 +287,147 @@ public class Main {
             System.out.println("Error writing to file.");
         }
     }
+    public static void CustomSearch1() {
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+        List<Transaction> Transactions = FileManager.getTransactions();
+        Scanner scanner = new Scanner(System.in);
+        try {
+            System.out.println("enter x to use time frame search. \n" +
+                    "or type anything else to skip");
+            String mInput = scanner.nextLine();
+            mInput = mInput.toLowerCase();
+            String dateString1 = "1000-01-01";
+            String dateString2 = "9025-04-28";
+
+            if (mInput.equalsIgnoreCase("x")) {
+                System.out.println("enter start date in this format:\n" +
+                        "yyyy-mm-dd");
+                System.out.println("WARNING if u use an in correct format an error may occur");
+                dateString1 = scanner.nextLine();
+                System.out.println("enter end date in this format:\n" +
+                        "yyyy-mm-dd");
+                System.out.println("WARNING if u use an in correct format an error may occur");
+                dateString2 = scanner.nextLine();
+
+            }
+            LocalDate Date1 = LocalDate.parse(dateString1, dateFormatter);
+            LocalDate Date2 = LocalDate.parse(dateString2, dateFormatter);
+            System.out.println("do you also want to filter by description? press x to skip");
+            String usInput = scanner.nextLine();
+            usInput = usInput.toLowerCase();
+            String usInput2 = "";
+            if (!usInput.equalsIgnoreCase("x")) {
+                System.out.println("type the description you are looking for");
+                usInput2 = scanner.nextLine();
+            }
+            System.out.println("do you also want to filter by vendor?? press x to skip");
+            String us2Input = scanner.nextLine();
+            String us2Input2 = "";
+            if (!usInput.equalsIgnoreCase("x")) {
+                System.out.println("type the vendor you are looking for");
+                us2Input2 = scanner.nextLine();
+            }
+            System.out.println("do you also want to filter by amount? press x to skip, press anything else to continue");
+            String us3Input = scanner.nextLine();
+            double us3Input3 = 0;
+            double us4Input3 = 0;
+            if (!us3Input.equalsIgnoreCase("x")) {
+                System.out.println("type the bottom amount of the range you are looking for");
+                String us3Input2 = scanner.nextLine();
+                try {
+                    us3Input3 = Double.parseDouble(us3Input2);
+                } catch (Exception ex) {
+                    System.out.println("error must be a number");
+                }
+                us3Input3 = Double.parseDouble(us3Input2);
+                boolean dog = true;
+                while (dog) {
+                    System.out.println("type the top amount of the range you are looking for");
+                    String us4Input2 = scanner.nextLine();
+                    us4Input3 = Double.parseDouble(us4Input2);
+                    if (us4Input3 >= us3Input3) {
+                        dog = false;
+                    }
+                    System.out.println("top amount cant be lower than bottom amount");
+                }
+            }
+            if (!mInput.equalsIgnoreCase("x") && usInput.equalsIgnoreCase("x")
+                    && us2Input.equalsIgnoreCase("x") && us3Input.equalsIgnoreCase("x")) {
+                System.out.println("none of them has been selected.");
+            } else if (usInput.equalsIgnoreCase("x") && us2Input.equalsIgnoreCase("x") && us3Input.equalsIgnoreCase("x")) {
+                Transactions.sort(Comparator.comparing(Transaction::getDate).thenComparing(Transaction::getTime).reversed());
+                for (Transaction p : Transactions) {
+                    if (p.getDate().isAfter(Date1) && p.getDate().isBefore(Date2)) {
+                        System.out.printf("date: %s  time: %s  Description: %s Vendor: %s, Amount: %g" + "\n",
+                                p.getDate(), p.getTime(), p.getDescription(), p.getVendor(), p.getAmount());
+                    }
+                }
+            } else if (us2Input.equalsIgnoreCase("x") && us3Input.equalsIgnoreCase("x")) {
+                Transactions.sort(Comparator.comparing(Transaction::getDate).thenComparing(Transaction::getTime).reversed());
+                for (Transaction p : Transactions) {
+                    if (p.getDate().isAfter(Date1) && p.getDate().isBefore(Date2) && p.getDescription().equalsIgnoreCase(usInput2)) {
+                        System.out.printf("date: %s  time: %s  Description: %s Vendor: %s, Amount: %g" + "\n",
+                                p.getDate(), p.getTime(), p.getDescription(), p.getVendor(), p.getAmount());
+                    }
+                }
+            } else if (usInput.equalsIgnoreCase("x") && us3Input.equalsIgnoreCase("x")) {
+                Transactions.sort(Comparator.comparing(Transaction::getDate).thenComparing(Transaction::getTime).reversed());
+                for (Transaction p : Transactions) {
+                    if (p.getDate().isAfter(Date1) && p.getDate().isBefore(Date2) && p.getVendor().equalsIgnoreCase(us2Input2)) {
+                        System.out.printf("date: %s  time: %s  Description: %s Vendor: %s, Amount: %g" + "\n",
+                                p.getDate(), p.getTime(), p.getDescription(), p.getVendor(), p.getAmount());
+                    }
+                }
+            } else if (usInput.equalsIgnoreCase("x") && us2Input.equalsIgnoreCase("x")) {
+                Transactions.sort(Comparator.comparing(Transaction::getDate).thenComparing(Transaction::getTime).reversed());
+                for (Transaction p : Transactions) {
+                    if (p.getDate().isAfter(Date1) && p.getDate().isBefore(Date2) && p.getAmount() > us3Input3 && p.getAmount() < us4Input3) {
+                        System.out.printf("date: %s  time: %s  Description: %s Vendor: %s, Amount: %g" + "\n",
+                                p.getDate(), p.getTime(), p.getDescription(), p.getVendor(), p.getAmount());
+                    }
+                }
+            } else if (usInput.equalsIgnoreCase("x")) {
+                Transactions.sort(Comparator.comparing(Transaction::getDate).thenComparing(Transaction::getTime).reversed());
+                for (Transaction p : Transactions) {
+                    if (p.getDate().isAfter(Date1) && p.getDate().isBefore(Date2) && p.getAmount() > us3Input3 && p.getAmount() < us4Input3
+                            && p.getVendor().equalsIgnoreCase(us2Input2)) {
+                        System.out.printf("date: %s  time: %s  Description: %s Vendor: %s, Amount: %g" + "\n",
+                                p.getDate(), p.getTime(), p.getDescription(), p.getVendor(), p.getAmount());
+                    }
+                }
+            } else if (us2Input.equalsIgnoreCase("x")) {
+                Transactions.sort(Comparator.comparing(Transaction::getDate).thenComparing(Transaction::getTime).reversed());
+                for (Transaction p : Transactions) {
+                    if (p.getDate().isAfter(Date1) && p.getDate().isBefore(Date2) && p.getAmount() > us3Input3 && p.getAmount() < us4Input3
+                            && p.getDescription().equalsIgnoreCase(usInput2)) {
+                        System.out.printf("date: %s  time: %s  Description: %s Vendor: %s, Amount: %g" + "\n",
+                                p.getDate(), p.getTime(), p.getDescription(), p.getVendor(), p.getAmount());
+                    }
+                }
+            } else if (us3Input.equalsIgnoreCase("x")) {
+                Transactions.sort(Comparator.comparing(Transaction::getDate).thenComparing(Transaction::getTime).reversed());
+                for (Transaction p : Transactions) {
+                    if (p.getDate().isAfter(Date1) && p.getDate().isBefore(Date2) && p.getDescription().equalsIgnoreCase(usInput2)
+                            && p.getVendor().equalsIgnoreCase(us2Input2)) {
+                        System.out.printf("date: %s  time: %s  Description: %s Vendor: %s, Amount: %g" + "\n",
+                                p.getDate(), p.getTime(), p.getDescription(), p.getVendor(), p.getAmount());
+                    }
+                }
+            } else{
+                Transactions.sort(Comparator.comparing(Transaction::getDate).thenComparing(Transaction::getTime).reversed());
+                for (Transaction p : Transactions) {
+                    if (p.getDate().isAfter(Date1) && p.getDate().isBefore(Date2) && p.getDescription().equalsIgnoreCase(usInput2)
+                            && p.getVendor().equalsIgnoreCase(us2Input2) && p.getAmount() > us3Input3 && p.getAmount() < us4Input3) {
+                        System.out.printf("date: %s  time: %s  Description: %s Vendor: %s, Amount: %g" + "\n",
+                                p.getDate(), p.getTime(), p.getDescription(), p.getVendor(), p.getAmount());
+                    }
+                }
+            }
+        } catch(Exception ex){
+            System.out.println("error invalid. please only use numbers next time");
+        }
+
+    }
+
 }
