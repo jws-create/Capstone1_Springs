@@ -19,7 +19,23 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         while(true){
-            System.out.println("ⓀⒾⓃⒼ Ⓙ ⒷⒶⓃⓀⓘⓝ ⒶⓅⓅ" + " Home Screen\n" +
+            System.out.println("K   K  III  N   N   GGG\n" +
+                    "K  K    I   NN  N  G\n" +
+                    "KK      I   N N N  G  GG\n" +
+                    "K  K    I   N  NN  G   G\n" +
+                    "K   K  III  N   N   GGG\n" +
+                    "\n" +
+                    "      JJJJJ\n" +
+                    "         J\n" +
+                    "         J\n" +
+                    "    J    J\n" +
+                    "     JJJJ\n" +
+                    "\n" +
+                    "BBBB   AAAAA  N   N  K   K  '   III  N   N\n" +
+                    "B   B  A   A  NN  N  K  K       I    NN  N\n" +
+                    "BBBB   AAAAA  N N N  KK         I    N N N\n" +
+                    "B   B  A   A  N  NN  K  K       I    N  NN\n" +
+                    "BBBB   A   A  N   N  K   K     III   N   N\n" + " Home Screen\n" +
                     "▪ D) Add Deposit - deposit information\n" +
                     "▪ P) Make Payment (Debit) - debit information\n" +
                     "▪ L) Ledger - display the ledger screen\n" +
@@ -150,7 +166,21 @@ public class Main {
                                     switch (i234){
                                         case "1":
                                             System.out.println("enter a year");
-                                            String year = scanner.nextLine();
+                                            String year = "0000";
+                                            boolean fish1 = true;
+                                            while (fish1) {
+                                                year = scanner.nextLine();
+                                                try {
+                                                    int year4 = Integer.parseInt(year);
+                                                } catch (Exception ex){
+                                                    System.out.println("year must be a number");
+                                                }
+                                                int year4 = Integer.parseInt(year);
+                                                if (year4 > 1000 && year4 < 9999){
+                                                    fish1 = false;
+                                                }
+                                                System.out.println("year must be between 1000 and 9999");
+                                            }
                                             System.out.println("enter a month from 1-12");
                                             String month = "1";
                                             while (true){
@@ -193,7 +223,21 @@ public class Main {
                                             break;
                                         case "3":
                                             System.out.println("enter a year");
-                                            String year2 = scanner.nextLine();
+                                            String year2 = "0000";
+                                            boolean fish = true;
+                                            while (fish) {
+                                                year2 = scanner.nextLine();
+                                                try {
+                                                    int year3 = Integer.parseInt(year2);
+                                                } catch (Exception ex){
+                                                    System.out.println("year must be a number");
+                                                }
+                                                int year3 = Integer.parseInt(year2);
+                                                if (year3 > 1000 && year3 < 9999){
+                                                    fish = false;
+                                                }
+                                                System.out.println("year must be between 1000 and 9999");
+                                            }
                                             String tDate = year2 +"-01-01";
                                             LocalDate Date1y = LocalDate.parse(tDate, dateFormatter);
                                             Transactions.sort(Comparator.comparing(Transaction::getDate).thenComparing(Transaction::getTime).reversed());
@@ -218,6 +262,15 @@ public class Main {
 
                                             break;
                                         case "5":
+                                            System.out.println("enter name of vendor");
+                                            String w = scanner.nextLine();
+                                            Transactions.sort(Comparator.comparing(Transaction::getDate).thenComparing(Transaction::getTime).reversed());
+                                            for (Transaction p : Transactions) {
+                                                if (p.getVendor().equalsIgnoreCase(w)) {
+                                                    System.out.printf("date: %s  time: %s  Description: %s Vendor: %s, Amount: %g" + "\n",
+                                                            p.getDate(), p.getTime(), p.getDescription(), p.getVendor(), p.getAmount());
+                                                }
+                                            }
 
                                             break;
                                         case "6":
